@@ -7,21 +7,32 @@
 }
 
 @layer base {
-  html {
-    font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: #f8fafc;
+  :root { color-scheme: dark; }
+  html { font-family: var(--font-sans); color: #eafcff; background: #050812; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(0,229,255,.10), transparent 24rem),
+      radial-gradient(circle at 88% 72%, rgba(255,36,196,.08), transparent 28rem),
+      linear-gradient(135deg,#050812 0%,#090d1b 55%,#050710 100%);
   }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-  }
+  h1,h2,h3,h4 { font-family: var(--font-display); }
+  button,a,input,select,textarea { transition-property: color,background-color,border-color,box-shadow,transform,opacity; transition-duration:180ms; }
+  ::selection { background: rgba(0,229,255,.28); color:#fff; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+@keyframes neon-flicker { 0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.72} }
+@keyframes scan-line { 0%{transform:translateY(-120%)}100%{transform:translateY(720%)} }
+@keyframes float-in { from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)} }
+
+@layer utilities {
+  .neon-grid { background-image:linear-gradient(rgba(74,222,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,255,.035) 1px,transparent 1px); background-size:44px 44px; }
+  .glass-panel { background:linear-gradient(145deg,rgba(15,23,42,.88),rgba(8,12,25,.76)); border:1px solid rgba(103,232,249,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 18px 60px rgba(0,0,0,.28); backdrop-filter:blur(18px); }
+  .neon-cyan { color:#67e8f9; text-shadow:0 0 10px rgba(103,232,249,.52),0 0 28px rgba(34,211,238,.18); }
+  .cinematic-title { animation:neon-flicker 5s linear infinite; }
+  .cinematic-enter { animation:float-in 650ms cubic-bezier(.2,.75,.25,1) both; }
+  .scan-surface { position:relative; overflow:hidden; }
+  .scan-surface::after { content:""; position:absolute; inset:0 auto 0 0; width:100%; height:18%; pointer-events:none; background:linear-gradient(180deg,transparent,rgba(103,232,249,.055),transparent); animation:scan-line 8s linear infinite; }
 }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
