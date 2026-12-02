@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project under /autoktik/; keep local paths unchanged.
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/autoktik/' : '/',
     plugins: [
       react(),
       tailwindcss(),
