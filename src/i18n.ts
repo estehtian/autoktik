@@ -2,7 +2,7 @@ import type { AppLanguage, AutomationStatus, CoverKey, PostStatus, TriggerType }
 
 export const translations = {
   en: {
-    brand: 'Estehtian Studio',
+    brand: 'GEMINI AUTO 3000',
     languageLabel: 'Language',
     english: 'English',
     indonesian: 'Indonesia',
@@ -284,7 +284,7 @@ export const translations = {
     },
   },
   id: {
-    brand: 'Cadence Studio',
+    brand: 'GEMINI AUTO 3000',
     languageLabel: 'Bahasa',
     english: 'English',
     indonesian: 'Indonesia',
