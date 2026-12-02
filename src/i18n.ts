@@ -2,7 +2,7 @@ import type { AppLanguage, AutomationStatus, CoverKey, PostStatus, TriggerType }
 
 export const translations = {
   en: {
-    brand: 'Cadence Studio',
+    brand: 'Estehtian Studio',
     languageLabel: 'Language',
     english: 'English',
     indonesian: 'Indonesia',
